@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: eq-database-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+      - ./database.sqlite:/app/database.sqlite
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    networks:
+      - eq-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: eq-database-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - eq-network
+    restart: unless-stopped
+
+  # Optional: Add a scraper service that can be run on-demand
+  scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: eq-database-scraper
+    volumes:
+      - ./data:/app/data
+      - ./database.sqlite:/app/database.sqlite
+    environment:
+      - NODE_ENV=production
+    networks:
+      - eq-network
+    command: ["node", "scripts/scrape-cli.js"]
+    profiles:
+      - scraping
+    restart: "no"
+
+networks:
+  eq-network:
+    driver: bridge
+
+volumes:
+  database_data:

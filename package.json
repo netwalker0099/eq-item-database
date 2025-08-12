@@ -1,0 +1,42 @@
+{
+  "name": "eq-item-database",
+  "version": "1.0.0",
+  "description": "EverQuest Item Database with web frontend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon backend/server.js",
+    "client": "cd frontend && npm start",
+    "scrape": "node scripts/scrape-cli.js",
+    "scrape:fast": "node scripts/scrape-cli.js --fast",
+    "scrape:safe": "node scripts/scrape-cli.js --safe",
+    "scrape:csv": "node scripts/scrape-cli.js --csv-only",
+    "scrape:status": "node scripts/scrape-cli.js --status",
+    "setup-db": "node scripts/setup-database.js",
+    "build": "cd frontend && npm run build",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:scrape": "docker-compose --profile scraping run --rm scraper",
+    "docker:scrape:fast": "docker-compose --profile scraping run --rm scraper node scripts/scrape-cli.js --fast",
+    "docker:scrape:safe": "docker-compose --profile scraping run --rm scraper node scripts/scrape-cli.js --safe",
+    "docker:dev": "docker-compose up"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "better-sqlite3": "^8.7.0",
+    "axios": "^1.5.0",
+    "cheerio": "^1.0.0-rc.12",
+    "csv-parser": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.1"
+  },
+  "keywords": ["everquest", "items", "database", "gaming"],
+  "author": "",
+  "license": "MIT"
+}
