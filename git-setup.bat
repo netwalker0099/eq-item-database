@@ -44,18 +44,7 @@ echo ✅ Files added to git
 REM Create initial commit
 echo.
 echo 💾 Creating initial commit...
-git commit -m "Initial commit: EverQuest item database with multithreaded scraper and Docker support
-
-Features:
-- Multithreaded data scraper with configurable workers
-- Docker containerization for easy deployment
-- React frontend with advanced search filters
-- Node.js/Express API backend
-- SQLite database with comprehensive item data
-- Level-free item search functionality
-- Responsive web design
-- Progress tracking and resumable scraping
-- Rate-limited respectful data collection"
+git commit -m "Initial commit: EverQuest item database with multithreaded scraper and Docker support"
 
 if %errorlevel% neq 0 (
     echo ❌ Failed to create initial commit
